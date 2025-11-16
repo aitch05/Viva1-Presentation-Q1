@@ -38,13 +38,18 @@ public class Viva1 {
         switch (bookType) {
             case 'R' -> baseFine = 100.00;
             case 'G' -> {
-                if (daysOverdue > 30) {
-                    baseFine += (daysOverdue - 30) * 2.00;
-                } else if (daysOverdue > 7 && daysOverdue <= 30) {
-                    baseFine += (daysOverdue - 7) * 1.00;
-                } else {
-                    baseFine += daysOverdue * 0.50;
+                if (daysOverdue > 0) {
+                    int tier1Days = Math.min(daysOverdue, 7);
+                    baseFine += tier1Days * 0.50;
+                if (daysOverdue > 7) {
+                    int tier2Days = Math.min(daysOverdue - 7, 23); 
+                    baseFine += tier2Days * 1.00;
                 }
+                if (daysOverdue > 30) {
+                    int tier3Days = daysOverdue - 30;
+                    baseFine += tier3Days * 2.00;
+                }
+              }
             }
             case 'M' -> baseFine = daysOverdue * 0.20;
             case 'C' -> {
@@ -86,3 +91,4 @@ public class Viva1 {
     }
   }
 }
+
